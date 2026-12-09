@@ -55,13 +55,27 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 % ### Fixes [elastic-apm-php-agent-versionext-fixes]
 
+## 1.17.2 [elastic-apm-php-agent-1172-release-notes]
+**Release date:** December 9, 2026
+
+### Fixes [elastic-apm-php-agent-1172-fixes]
+
+- Fix cURL instrumentation handling of null `CURLOPT_CUSTOMREQUEST` [#1520](https://github.com/elastic/apm-agent-php/pull/1520)
+- Fix crash (SIGSEGV) in the background sender thread caused by a libcurl `getenv()` race with `putenv()` [#1527](https://github.com/elastic/apm-agent-php/pull/1527)
+- Fix PDO instrumentation for PHP 8.4 driver-specific subclasses (`Pdo\Sqlite`, `Pdo\Pgsql`, `Pdo\Mysql`, and others) and `PDO::connect()` [#1526](https://github.com/elastic/apm-agent-php/pull/1526)
+- Fix a startup race and hang of the periodic task executor on fork/shutdown [#1532](https://github.com/elastic/apm-agent-php/pull/1532)
+- Send queued events of async backend communication in combined requests [#1533](https://github.com/elastic/apm-agent-php/pull/1533)
+- Use `random_bytes()`/`random_int()` instead of `mt_rand()` for IDs and sampling [#1540](https://github.com/elastic/apm-agent-php/pull/1540)
+
 ## 1.17.1 [elastic-apm-php-agent-1171-release-notes]
+**Release date:** October 22, 2026
 
 ### Fixes [elastic-apm-php-agent-1171-fixes]
 
 - Fix crash (SIGSEGV) at the end of a request on PHP versions containing the "Avoid state corruption via bailout" security fix (for example PHP 8.3.36). PHP objects held by the agent are now released before the PHP executor shutdown [#1510](https://github.com/elastic/apm-agent-php/pull/1510)
 
 ## 1.17.0 [elastic-apm-php-agent-1170-release-notes]
+**Release date:** June 24, 2026
 
 ### Features and enhancements [elastic-apm-php-agent-1170-features-enhancements]
 
